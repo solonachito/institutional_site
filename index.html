@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution | Authority and Trust</title>
+    <!-- Google Fonts: Playfair Display for headings and Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-mode">
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg">
+                <img class="hero-img"
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+                    alt="Institutional Architecture">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-text-wrapper">
+                    <h1>Transcend Through Excellence</h1>
+                    <p>A legacy built on a foundation of solidity, vision, and unwavering commitment.</p>
+                    <a href="#contact" class="btn-primary">Discover Our Vision</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container about-container">
+                <i class="ph ph-bank icon-top"></i>
+                <h2>Our Legacy</h2>
+                <p class="about-text">
+                    For decades, we have established ourselves as a fundamental pillar of stability and growth. Our
+                    methodological approach and relentless pursuit of perfection allow us to offer market-defining
+                    solutions. Every step we take is guided by responsibility, honor, and a long-term strategic vision,
+                    shaping today the future of generations to come.
+                </p>
+            </div>
+        </section>
+
+        <!-- Strategic Pillars Section -->
+        <section id="pillars" class="pillars-section">
+            <div class="container">
+                <div class="grid-12">
+                    <div class="pillar">
+                        <i class="ph ph-target icon-pillar"></i>
+                        <h3>Mission</h3>
+                        <p>Provide strategic leadership and high-value solutions through uncompromised and meticulous
+                            service, contributing to the sustainable development of our community.</p>
+                    </div>
+                    <div class="pillar">
+                        <i class="ph ph-eye icon-pillar"></i>
+                        <h3>Vision</h3>
+                        <p>To be globally recognized as the definitive benchmark in corporate excellence and the first
+                            choice for long-term partnerships.</p>
+                    </div>
+                    <div class="pillar">
+                        <i class="ph ph-scales icon-pillar"></i>
+                        <h3>Values</h3>
+                        <p>Unwavering integrity, obsessive dedication to quality, structured innovation, and profound
+                            respect for human capital and the environment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container contact-container">
+                <div class="form-wrapper">
+                    <h2>Initiate Dialogue</h2>
+                    <p class="form-subtitle">Send us your inquiry and a representative will contact you.</p>
+                    <form id="contact-form" class="minimal-form" action="https://formspree.io/f/TU_FORMSPREE_ID"
+                        method="POST">
+                        <div class="input-group">
+                            <input type="text" id="name" name="name" placeholder=" " required>
+                            <label for="name">Full Name</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" name="email" placeholder=" " required>
+                            <label for="email">Email</label>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="message" name="message" rows="4" placeholder=" " required></textarea>
+                            <label for="message">Inquiry</label>
+                        </div>
+                        <button type="submit" class="btn-primary" id="submit-btn"><span class="btn-text">Send
+                                Message</span></button>
+                    </form>
+                    <div id="form-success" class="form-success" style="opacity: 0; pointer-events: none; height: 0;">
+                        <i class="ph ph-check-circle"
+                            style="font-size: 2rem; color: var(--text-primary); margin-bottom: 10px;"></i>
+                        <p>Thank you for your inquiry. We will contact you shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--
+        Go to Formspree.io and create a free account.
+        Create a new project/form on their website, and they will give you a code/ID (something similar to moqqaell).
+        Open the index.html file of your landing page.
+        Look for this line in the contact section (around line 89): <form id="contact-form" class="minimal-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+        Replace YOUR_FORMSPREE_ID with the code they gave you.
+    -->
+
+    <!-- Primary Footer -->
+    <footer id="primary-footer" class="footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-cluster">
+                    <i class="ph ph-map-pin"></i>
+                    <p>Av. Street 1234, Floor 15<br>City, Country</p>
+                </div>
+                <div class="footer-cluster social-links">
+                    <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                </div>
+                <div class="footer-cluster">
+                    <i class="ph ph-phone"></i>
+                    <p>+54 11 4000-5000</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Credits Footer -->
+    <div id="credits-footer">
+        <p>Designed and developed by SoloNachito</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

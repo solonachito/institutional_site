@@ -1,0 +1,452 @@
+/* 
+  Dynamic Theme Variables
+*/
+:root {
+    /* Light Theme Colors */
+    --bg-color: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #718096;
+    /* Slate gray */
+    --border-color: #000000;
+    --ui-surface: #f7fafc;
+
+    /* Typography */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+body.dark-mode {
+    /* Dark Theme Colors */
+    --bg-color: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --border-color: #ffffff;
+    --ui-surface: #0f0f0f;
+}
+
+/* 
+  Global Styles & Reset
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+p {
+    font-weight: 300;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 
+  Grid & Layout
+*/
+.container {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+section {
+    padding: 140px 0;
+    /* 120-160px breathing room */
+}
+
+
+
+/* 
+  Interactive Components
+*/
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 40px;
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+    border: 1px solid var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    transform: translateY(1px);
+}
+
+.btn-primary.loading .btn-text {
+    opacity: 0;
+}
+
+.btn-primary.loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--bg-color);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+a:hover i {
+    opacity: 0.5;
+}
+
+/* 
+  Hero Section
+*/
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .hero-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Override hero button uniquely so it pops on dark overlay */
+.hero-content .btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.hero-content .btn-primary:hover,
+.hero-content .btn-primary:focus {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.hero-content .btn-primary:active {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.hero-text-wrapper h1 {
+    margin-bottom: 24px;
+}
+
+.hero-text-wrapper p {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* 
+  About Section
+*/
+.about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+}
+
+.icon-top {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+}
+
+.about-section h2 {
+    margin-bottom: 40px;
+}
+
+.about-text {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* 
+  Pillars Section
+*/
+.pillars-section .grid-12 {
+    align-items: flex-start;
+}
+
+.pillar {
+    grid-column: span 4;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.icon-pillar {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.pillar h3 {
+    margin-bottom: 20px;
+}
+
+.pillar p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .pillar {
+        grid-column: span 12;
+        margin-bottom: 40px;
+    }
+
+    .pillar:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* 
+  Contact Section
+*/
+.contact-container {
+    display: flex;
+    justify-content: center;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.form-wrapper h2 {
+    margin-bottom: 16px;
+}
+
+.form-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 60px;
+}
+
+.minimal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.minimal-form input,
+.minimal-form textarea {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    outline: none;
+    border-radius: 0;
+    resize: vertical;
+}
+
+.minimal-form input:focus,
+.minimal-form textarea:focus {
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.minimal-form label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.minimal-form input:focus~label,
+.minimal-form input:not(:placeholder-shown)~label,
+.minimal-form textarea:focus~label,
+.minimal-form textarea:not(:placeholder-shown)~label {
+    top: -20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.minimal-form button {
+    align-self: center;
+    margin-top: 20px;
+}
+
+/* 
+  Footers
+*/
+.footer-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.footer-cluster i {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.footer-cluster p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.social-links {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-links a {
+    display: inline-block;
+}
+
+.social-links i {
+    font-size: 24px;
+    margin-bottom: 0;
+}
+
+#credits-footer {
+    padding: 24px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+}
+
+#credits-footer p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        flex-direction: column;
+    }
+}
